@@ -32,6 +32,10 @@ public class BlockScamMessageService : IInitializableService
     public BlockScamMessageService(PirateJim bot)
     {
         bot.DiscordClient.MessageReceived += OnScamMessage;
+        bot.DiscordClient.MessageUpdated += async (cacheable, message, channel) =>
+        {
+            await OnScamMessage(message);
+        };
     }
 
     public Task InitializeAsync() => Task.CompletedTask;
